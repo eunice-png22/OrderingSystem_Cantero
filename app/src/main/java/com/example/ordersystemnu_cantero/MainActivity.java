@@ -1,108 +1,84 @@
-package com.example.activitylifecycle;
+package com.example.ordersystemnu_cantero;
 
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.util.Log;
-import android.view.View;
 import android.widget.Button;
-import android.widget.TextView;
+import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    TextView countText, txtStatus;
-    Button addButton, resetButton;
-    int count = 0;
-
-    private static final String TAG = "LifecycleCounter";
+    private EditText etUsername, etPassword;
+    private Button btnLogin;
+    private static final String TAG = "NUOrderingLogin";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        countText = findViewById(R.id.countText);
-        txtStatus = findViewById(R.id.txtStatus);
-        addButton = findViewById(R.id.addButton);
-        resetButton = findViewById(R.id.resetButton);
+        etUsername = findViewById(R.id.name);
+        etPassword = findViewById(R.id.password);
+        btnLogin = findViewById(R.id.buttonlogin);
 
-        // Restore the counter after recreation
-        if (savedInstanceState != null) {
-            count = savedInstanceState.getInt("count");
-        }
+        btnLogin.setOnClickListener(view -> {
+            String username = etUsername.getText().toString().trim();
+            String password = etPassword.getText().toString().trim();
 
-        countText.setText(String.valueOf(count));
-
-        // Add button event handler
-        addButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                count++;
-                countText.setText(String.valueOf(count));
+            if (TextUtils.isEmpty(username)) {
+                etUsername.setError("Please enter username");
+                etUsername.requestFocus();
+                return;
             }
+
+            if (TextUtils.isEmpty(password)) {
+                etPassword.setError("Please enter password");
+                etPassword.requestFocus();
+                return;
+            }
+
+            Toast.makeText(MainActivity.this, "Welcome, " + username + "!", Toast.LENGTH_SHORT).show();
         });
 
-        // Reset button event handler
-        resetButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                count = 0;
-                countText.setText(String.valueOf(count));
-            }
-        });
-
-        showStatus("onCreate()");
+        Log.d(TAG, "onCreate()");
     }
 
     @Override
     protected void onStart() {
         super.onStart();
-        showStatus("onStart()");
+        Log.d(TAG, "onStart()");
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        showStatus("onResume()");
+        Log.d(TAG, "onResume()");
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        showStatus("onPause()");
+        Log.d(TAG, "onPause()");
     }
 
     @Override
     protected void onStop() {
         super.onStop();
-        showStatus("onStop()");
+        Log.d(TAG, "onStop()");
     }
 
     @Override
     protected void onRestart() {
         super.onRestart();
-        showStatus("onRestart()");
+        Log.d(TAG, "onRestart()");
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        showStatus("onDestroy()");
-    }
-
-    // Save the counter before Activity recreation
-    @Override
-    protected void onSaveInstanceState(Bundle outState) {
-        super.onSaveInstanceState(outState);
-
-        outState.putInt("count", count);
-
-        Log.d(TAG, "onSaveInstanceState(): " + count);
-    }
-
-    // Display lifecycle status and Logcat messages
-    private void showStatus(String status) {
-        txtStatus.setText("Status: " + status);
-        Log.d(TAG, status);
+        Log.d(TAG, "onDestroy()");
     }
 }
