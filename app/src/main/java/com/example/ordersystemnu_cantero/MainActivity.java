@@ -1,12 +1,11 @@
 package com.example.ordersystemnu_cantero;
 
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-
+import android.content.Intent;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
@@ -20,27 +19,37 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        etUsername = findViewById(R.id.name);
-        etPassword = findViewById(R.id.password);
-        btnLogin = findViewById(R.id.buttonlogin);
+        etUsername = findViewById(R.id.edtUsername);
+        etPassword = findViewById(R.id.edtPassword);
+        btnLogin = findViewById(R.id.btnLogin);
 
-        btnLogin.setOnClickListener(view -> {
-            String username = etUsername.getText().toString().trim();
-            String password = etPassword.getText().toString().trim();
 
-            if (TextUtils.isEmpty(username)) {
-                etUsername.setError("Please enter username");
-                etUsername.requestFocus();
-                return;
+        btnLogin.setOnClickListener(v -> {
+
+            String username = etUsername.getText()
+                    .toString().trim();
+
+            String password = etPassword.getText()
+                    .toString();
+
+            if (username.equals("student") &&
+                    password.equals("12345")) {
+
+                Toast.makeText(MainActivity.this,
+                        "Login Successful!",
+                        Toast.LENGTH_SHORT).show();
+
+                Intent intent = new Intent (MainActivity.this,
+                        DashboardActivity.class);
+                intent.putExtra("username", username);
+                startActivity(intent);
+
+            } else {
+
+                Toast.makeText(MainActivity.this,
+                        "Invalid username or password!",
+                        Toast.LENGTH_SHORT).show();
             }
-
-            if (TextUtils.isEmpty(password)) {
-                etPassword.setError("Please enter password");
-                etPassword.requestFocus();
-                return;
-            }
-
-            Toast.makeText(MainActivity.this, "Welcome, " + username + "!", Toast.LENGTH_SHORT).show();
         });
 
         Log.d(TAG, "onCreate()");
