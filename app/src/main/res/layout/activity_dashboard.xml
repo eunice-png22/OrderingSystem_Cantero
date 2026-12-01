@@ -1,22 +1,169 @@
-
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:background="#DAE2FB"
+    tools:context=".DashboardActivity">
+
+    <RadioButton
+        android:id="@+id/radioButton"
+        android:layout_width="381dp"
+        android:layout_height="95dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginEnd="29dp"
+        android:background="#03024D"
+        android:button="@null"
+        android:fontFamily="@font/amaranth_bold"
+        android:gravity="center_vertical|end"
+        android:maxLines="1"
+        android:paddingEnd="25dp"
+        android:shadowColor="#000000"
+        android:text="NU Ordering System"
+        android:textColor="#EBC458"
+        android:textSize="31sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.692"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/txtTitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="NU ORDERING SYSTEM"
-        android:textSize="20sp"
+        android:id="@+id/textView3"
+        android:layout_width="316dp"
+        android:layout_height="52dp"
+        android:layout_marginStart="49dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="50dp"
+        android:fontFamily="@font/amarante"
+        android:text="Welcome, Student!"
+        android:textSize="34sp"
         android:textStyle="bold"
-        android:textColor="#FFFFFF"
-        android:gravity="center"
-        android:background="#001F5B"
-        android:padding="16dp" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/radioButton" />
 
-</LinearLayout>
+
+    <ImageView
+        android:id="@+id/imageView4"
+        android:layout_width="61dp"
+        android:layout_height="45dp"
+        app:layout_constraintBottom_toBottomOf="@+id/radioButton"
+        app:layout_constraintEnd_toEndOf="@+id/radioButton"
+        app:layout_constraintHorizontal_bias="0.044"
+        app:layout_constraintStart_toStartOf="@+id/radioButton"
+        app:layout_constraintTop_toTopOf="@+id/radioButton"
+        app:layout_constraintVertical_bias="0.46"
+        app:srcCompat="@drawable/mynulogo" />
+
+    <TextView
+        android:id="@+id/textView4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="48dp"
+        android:fontFamily="sans-serif"
+        android:hint="Choose your food"
+        android:textSize="24sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textView3" />
+
+    <ScrollView
+        android:id="@+id/scrollFood"
+        android:layout_width="344dp"
+        android:layout_height="527dp"
+        android:layout_marginTop="12dp"
+        android:fillViewport="false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textView4"
+        app:layout_constraintVertical_bias="0.054">
+
+        <LinearLayout
+            android:id="@+id/cupcakeContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="319dp"
+                android:layout_height="100dp"
+                android:layout_margin="9dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="@android:dimen/config_shapeCornerRadiusXlarge" >
+
+                <ImageView
+                    android:id="@+id/imageView8"
+                    android:layout_width="104dp"
+                    android:layout_height="match_parent"
+                    app:srcCompat="@drawable/strawberrybliss_icon" />
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="319dp"
+                android:layout_height="100dp"
+                android:layout_margin="5dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="@android:dimen/config_shapeCornerRadiusXlarge" >
+
+                <ImageView
+                    android:id="@+id/imageView9"
+                    android:layout_width="93dp"
+                    android:layout_height="90dp"
+                    android:layout_margin="9dp"
+                    app:srcCompat="@drawable/roseDelight_icon" />
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="319dp"
+                android:layout_height="100dp"
+                android:layout_margin="5dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="@android:dimen/config_shapeCornerRadiusXlarge" >
+
+                <ImageView
+                    android:id="@+id/imageView10"
+                    android:layout_width="104dp"
+                    android:layout_margin="9dp"
+                    android:layout_height="match_parent"
+                    app:srcCompat="@drawable/pinkvelvet_icon" />
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="319dp"
+                android:layout_height="100dp"
+                android:layout_margin="5dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="@android:dimen/config_shapeCornerRadiusXlarge" >
+
+                <ImageView
+                    android:id="@+id/imageView11"
+                    android:layout_width="105dp"
+                    android:layout_height="87dp"
+                    android:layout_margin="9dp"
+                    app:srcCompat="@drawable/berryCloud_icon" />
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="319dp"
+                android:layout_height="100dp"
+                android:layout_margin="5dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="@android:dimen/config_shapeCornerRadiusXlarge" >
+
+                <ImageView
+                    android:id="@+id/imageView12"
+                    android:layout_width="119dp"
+                    android:layout_height="match_parent"
+                    app:srcCompat="@drawable/raspberrycheesecake" />
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
